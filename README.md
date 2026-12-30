@@ -44,3 +44,19 @@ Program menggunakan penyimpanan in-memory. Data akan kembali ke awal saat progra
 Kode ini merupakan simulasi konsep relasional dan alur bisnis untuk pembelajaran, bukan salinan
 implementasi internal Odoo 20 EE. Program belum memakai PostgreSQL, belum terhubung ke server
 Odoo, dan belum menerapkan jurnal debit-kredit lengkap.
+
+## Identitas UMKM
+
+Nama UMKM: NagihTaste
+Bidang usaha: Makanan dan minuman
+
+## Daftar Produk
+
+1. Spagheti Brulle - Rp20.000
+2. VietnamRoll - Rp25.000
+3. Curry Puff - Rp5.000
+4. Klapertart - Rp30.000
+5. Lasagna - Rp20.000
+6. Ube Sago - Rp10.000
+7. Mango Sago - Rp10.000
+8. Brownies - Rp90.000
