@@ -18,7 +18,20 @@ Brownies diasumsikan dijual per box.
 2. Buka terminal pada folder proyek.
 3. Jalankan `python erp_umkm_odoo20.py`.
 
-Program menggunakan penyimpanan in-memory. Data akan kembali ke awal saat program dijalankan ulang.
+Program demo `erp_umkm_odoo20.py` masih menggunakan penyimpanan in-memory. Data akan kembali ke awal saat program dijalankan ulang.
+
+## Database permanen (Tahap 2.1)
+Database SQLite dibuat lewat migrasi di `erp/migrations`.
+
+1. `python -m erp.db` — membuat atau memperbarui database.
+2. `python -m erp.db status` — menampilkan versi skema dan jumlah data.
+3. Lokasi berkas diatur lewat variabel `ERP_DB_PATH` (bawaan `data/erp.sqlite`).
+
+Skema berisi 19 tabel: master partner/produk/satuan, buku besar stok, penjualan,
+pembelian, produksi (resep/BOM), akuntansi berpasangan, dan penomoran dokumen.
+Stok dihitung dari pergerakan stok (`stock_move`), bukan dari kolom stok, sehingga
+selalu bisa ditelusuri. Data seed: 8 produk jadi, 15 bahan/kemasan, stok awal sesuai
+tabel di atas, 6 akun, dan satu contoh resep Brownies (asumsi simulasi).
 
 ## Struktur relasi (PK-FK)
 | Tabel/Model | Primary Key | Foreign Key | Fungsi |
