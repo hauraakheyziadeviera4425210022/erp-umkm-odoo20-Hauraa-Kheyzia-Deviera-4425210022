@@ -60,3 +60,15 @@ Bidang usaha: Makanan dan minuman
 6. Ube Sago - Rp10.000
 7. Mango Sago - Rp10.000
 8. Brownies - Rp90.000
+
+## Modul ERP NagihTaste
+
+1. Sales: Mengelola transaksi penjualan.
+2. Purchase: Mengelola pembelian produk.
+3. Inventory: Memantau persediaan dan stok.
+4. Accounting: Mencatat invoice pelanggan dan tagihan vendor.
+5. Dashboard: Menampilkan ringkasan aktivitas usaha.
+
+## Tujuan Pengembangan
+
+Membantu UMKM NagihTaste mengelola proses bisnis makanan dan minuman secara lebih terstruktur dan efisien.
