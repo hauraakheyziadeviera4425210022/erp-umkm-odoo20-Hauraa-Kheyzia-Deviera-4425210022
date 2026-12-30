@@ -33,6 +33,12 @@ Stok dihitung dari pergerakan stok (`stock_move`), bukan dari kolom stok, sehing
 selalu bisa ditelusuri. Data seed: 8 produk jadi, 15 bahan/kemasan, stok awal sesuai
 tabel di atas, 6 akun, dan satu contoh resep Brownies (asumsi simulasi).
 
+### Struktur paket
+- `erp/db.py` — koneksi, migrasi, `transaction()`, dan `next_number()`.
+- `erp/validation.py` — aturan validasi (teks, uang, jumlah, pilihan).
+- `erp/repositories/` — akses data: `partner`, `product`, `stock`, `sales`, `purchase`.
+- `tests/` — tes otomatis: `python -m unittest discover -s tests`.
+
 ## Struktur relasi (PK-FK)
 | Tabel/Model | Primary Key | Foreign Key | Fungsi |
 |---|---|---|---|

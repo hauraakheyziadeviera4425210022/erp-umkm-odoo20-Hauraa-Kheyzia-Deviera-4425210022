@@ -10,6 +10,7 @@ import argparse
 import hashlib
 import os
 import sqlite3
+from contextlib import contextmanager
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -33,6 +34,34 @@ def connect(path: str | Path | None = None) -> sqlite3.Connection:
     conn.execute("PRAGMA synchronous = NORMAL")
     conn.execute("PRAGMA busy_timeout = 5000")
     return conn
+
+
+@contextmanager
+def transaction(conn: sqlite3.Connection):
+    """Satu transaksi tulis; galat apa pun membatalkan seluruh perubahan.
+
+    Panggil hanya di tingkat teratas (jangan bersarang).
+    """
+    conn.execute("BEGIN IMMEDIATE")
+    try:
+        yield conn
+    except Exception:
+        conn.execute("ROLLBACK")
+        raise
+    else:
+        conn.execute("COMMIT")
+
+
+def next_number(conn: sqlite3.Connection, doc_type: str) -> str:
+    """Ambil nomor dokumen berikutnya, mis. SO1. Harus di dalam transaksi."""
+    row = conn.execute(
+        "UPDATE sequence SET next_value = next_value + 1 "
+        "WHERE doc_type = ? RETURNING prefix, next_value - 1 AS number",
+        (doc_type,),
+    ).fetchone()
+    if row is None:
+        raise ValueError(f"Jenis dokumen '{doc_type}' tidak dikenal.")
+    return f"{row['prefix']}{row['number']}"
 
 
 def migration_files() -> list[tuple[int, Path]]:
