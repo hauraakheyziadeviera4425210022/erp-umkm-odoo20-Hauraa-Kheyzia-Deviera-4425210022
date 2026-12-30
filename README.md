@@ -1,0 +1,46 @@
+# ERP UMKM NagihTaste — Simulasi Python
+
+## Deskripsi
+Proyek tugas Basis Data ini membuat simulasi ERP UMKM NagihTaste dengan acuan konsep
+arsitektur Odoo 20 Enterprise Edition. Cakupan proses meliputi Website, Sales, Purchase,
+Inventory, Accounting, serta master data pelanggan, vendor, dan produk.
+
+## Data usaha
+NagihTaste menjual Spagheti Brulle, VietnamRoll, Curry Puff, Klapertart, Lasagna,
+Ube Sago, Mango Sago, dan Brownies.
+
+**Penting:** harga jual mengikuti data yang diberikan pemilik usaha. Harga beli dan stok awal
+merupakan asumsi simulasi untuk kebutuhan pengujian tugas, bukan data operasional asli.
+Brownies diasumsikan dijual per box.
+
+## Cara menjalankan
+1. Pastikan Python 3 sudah terpasang.
+2. Buka terminal pada folder proyek.
+3. Jalankan `python erp_umkm_odoo20.py`.
+
+Program menggunakan penyimpanan in-memory. Data akan kembali ke awal saat program dijalankan ulang.
+
+## Struktur relasi (PK-FK)
+| Tabel/Model | Primary Key | Foreign Key | Fungsi |
+|---|---|---|---|
+| `res_partner` | `id` | - | Master customer dan vendor |
+| `product_product` | `id` | - | Master produk, harga, stok, publikasi website |
+| `sale_order` | `id` | `partner_id` | Header pesanan penjualan |
+| `sale_order_line` | `id` | `order_id`, `product_id` | Detail produk pada pesanan |
+| `purchase_order` | `id` | `vendor_id` | Header pesanan pembelian |
+| `purchase_order_line` | `id` | `order_id`, `product_id` | Detail produk pembelian |
+| `stock_picking` | `id` | `product_id` | Catatan pergerakan stok IN/OUT |
+| `account_move` | `id` | `partner_id` | Customer Invoice dan Vendor Bill |
+
+## Alur integrasi
+1. Website hanya menampilkan produk dengan `website_published = True`.
+2. Pesanan dari Website atau input manual dicatat sebagai Quotation pada Sales.
+3. Konfirmasi Sales memeriksa ketersediaan semua produk. Jika stok tidak cukup, transaksi ditolak.
+4. Jika valid, stok Inventory berkurang dan Customer Invoice dibuat.
+5. Purchase Order dibuat kepada Vendor. Saat barang diterima, stok Inventory bertambah dan Vendor Bill dibuat.
+6. Dokumen akuntansi dapat ditandai Paid melalui fungsi `mark_paid()`.
+
+## Catatan batasan
+Kode ini merupakan simulasi konsep relasional dan alur bisnis untuk pembelajaran, bukan salinan
+implementasi internal Odoo 20 EE. Program belum memakai PostgreSQL, belum terhubung ke server
+Odoo, dan belum menerapkan jurnal debit-kredit lengkap.
