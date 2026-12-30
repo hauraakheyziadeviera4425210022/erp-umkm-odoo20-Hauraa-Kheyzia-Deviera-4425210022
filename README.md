@@ -1,3 +1,4 @@
+https://nagih-taste-flow.base44.app
 # ERP UMKM NagihTaste — Simulasi Python
 
 ## Deskripsi
